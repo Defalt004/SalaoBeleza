@@ -19,7 +19,7 @@ export default function Hero({ children }) {
             <p className="hero__lead">{hero.texto}</p>
           </div>
           <div className="hero__acoes" data-enter>
-            <a className="botao botao--creme" href={hrefGeral()} target="_blank" rel="noopener">
+            <a className="botao botao--creme botao--grande" href={hrefGeral()} target="_blank" rel="noopener">
               {hero.botao} <span aria-hidden="true">→</span>
             </a>
             <div className="hero__prova">

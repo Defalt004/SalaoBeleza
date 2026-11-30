@@ -21,13 +21,13 @@ export default function HowTo() {
         </ol>
         <div className="info" data-reveal>
           <div>
-            <h3 className="info__titulo">Horário <small>(exemplo)</small></h3>
+            <p className="info__titulo">Horário <small>(exemplo)</small></p>
             <ul role="list">
               {horario.map((h) => <li key={h.dias}><span>{h.dias}</span> <strong>{h.horas}</strong></li>)}
             </ul>
           </div>
           <div>
-            <h3 className="info__titulo">Onde fica <small>(exemplo)</small></h3>
+            <p className="info__titulo">Onde fica <small>(exemplo)</small></p>
             <p>{bairro}</p>
           </div>
           <a className="botao botao--rose" href={hrefGeral()} target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true">→</span></a>

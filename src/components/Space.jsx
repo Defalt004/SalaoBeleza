@@ -22,7 +22,7 @@ export default function Space() {
         <ul className="equipe" role="list">
           {espaco.equipe.map((p) => (
             <li className="pessoa" key={p.nome} data-reveal>
-              <Foto slug={p.foto} alt={p.alt} sizes="(max-width: 700px) 100vw, 33vw" className="pessoa__foto" />
+              <Foto slug={p.foto} alt={p.alt} sizes="(max-width: 700px) 100vw, 50vw" className="pessoa__foto" />
               <p className="pessoa__nome">{p.nome} <small>(exemplo)</small></p>
               <p className="pessoa__papel">{p.papel}</p>
             </li>
