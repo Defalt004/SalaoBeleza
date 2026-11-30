@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://site08-fio-de-luz.vercel.app/sitemap.xml

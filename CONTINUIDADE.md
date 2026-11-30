@@ -34,6 +34,10 @@ O nome "Fio de Luz", o topo fixo durante a luz, a entrada automática da luz at�
 
 ## Histórico
 
+### 2026-11-30 · Execução, Tarefa 1 (Claude Code, Sonnet, modo nativo, branch `construcao`)
+- Esqueleto Next (porta 4183), CSP única em `src/lib/csp.js` (gera `vercel.json` e alimenta `serve.mjs` e `docker/nginx.conf`), `fresh.ps1`, Dockerfile, kit Playwright (`helpers.py`, `shot.py`, `run_all.py`), `test_smoke.py`.
+- Teste: `test_smoke.py` passa em 1440 e 390 (status, `lang`, CSP, `nosniff`, internos 404).
+
 ### 2026-11-30 · Planejamento (Claude Code, Opus)
 - **Objetivo:** planejar o Site08.
 - **Feito:** reconhecimento de todo o ProjetoSite e do vault, brainstorming com mockups no navegador, design aprovado, revisão do design por um builder independente e plano de implementação.

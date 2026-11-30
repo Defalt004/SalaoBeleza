@@ -58,7 +58,7 @@ Casos que o spec implica e que podem pegar a cliente de verdade:
 
 ---
 
-### Tarefa 1: Esqueleto e kit de verificação
+### Task 1: Esqueleto e kit de verificação
 
 **Arquivos:**
 - Criar:
@@ -96,7 +96,7 @@ Casos que o spec implica e que podem pegar a cliente de verdade:
 - [ ] **Passo 4:** `CLAUDE.md` do site no molde do `Site07/CLAUDE.md`: o que é, stack, comandos, regras de código, a proibição da skill de imagens e a porta. `CONTINUIDADE.md` com o estado e uma entrada datada.
 - [ ] **Passo 5:** commit, `chore: esqueleto do Site08 e kit de verificação`.
 
-### Tarefa 2: Estado puro da luz e do fio
+### Task 2: Estado puro da luz e do fio
 
 **Arquivos:**
 - Criar: `src/lib/light.js`, `src/lib/thread.js`.
@@ -151,7 +151,7 @@ assert.equal(yToLength(-5, s), 0); assert.equal(yToLength(999, s), 400);
 - [ ] **Passo 4:** `npm test` deve PASSAR.
 - [ ] **Passo 5:** commit, `feat: estado puro da luz e do fio`.
 
-### Tarefa 3: Estado puro de WhatsApp, sugestão por nota, comparador e nível
+### Task 3: Estado puro de WhatsApp, sugestão por nota, comparador e nível
 
 **Arquivos:**
 - Criar: `src/lib/whatsapp.js`, `src/lib/rating.js`, `src/lib/compare.js`, `src/lib/tier.js`, `src/lib/useTier.js` (adaptado do Site00).
@@ -205,7 +205,7 @@ assert.equal(pickTier({}), 'completo');
 - [ ] **Passo 4:** `npm test` deve PASSAR.
 - [ ] **Passo 5:** commit, `feat: whatsapp, sugestão por nota, comparador e nível`.
 
-### Tarefa 4: Ativos, conteúdo e página estática completa
+### Task 4: Ativos, conteúdo e página estática completa
 
 Esta tarefa entrega a página inteira **sem movimento**: a versão estática, que também é a de reserva.
 
@@ -260,7 +260,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 7:** capture com `shot.py --full` em 1440 e 390 px e **olhe as imagens**. A referência é o mockup aprovado (`.superpowers/brainstorm/1543-1796052148/content/identidade-1e3-v2.html`). Corrija o que destoar.
 - [ ] **Passo 8:** commit, `feat: conteúdo, ativos e página estática`.
 
-### Tarefa 5: Movimento base e a luz do topo
+### Task 5: Movimento base e a luz do topo
 
 **Arquivos:**
 - Criar: `src/lib/motion.js`, `src/styles/motion.css`, `src/components/HeroLight.jsx`.
@@ -301,7 +301,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 5:** capture o hero em p = 0, 0,3, 0,6 e 1, em 1440 e 390 px, e **olhe**. A luz precisa parecer luz quente sobre o cabelo, não um retângulo.
 - [ ] **Passo 6:** commit, `feat: luz que revela no topo`.
 
-### Tarefa 6: O fio que costura a página e o laço final
+### Task 6: O fio que costura a página e o laço final
 
 **Arquivos:**
 - Criar: `src/components/Thread.jsx`.
@@ -330,7 +330,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 4:** deve PASSAR. Faça a folha de contato da página inteira e **olhe**: o fio não pode cobrir texto nem botões.
 - [ ] **Passo 5:** commit, `feat: fio de luz pela página`.
 
-### Tarefa 7: Resultados com o comparador de luz
+### Task 7: Resultados com o comparador de luz
 
 **Arquivos:**
 - Criar: `src/components/Comparador.jsx`.
@@ -356,7 +356,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 4:** deve PASSAR. Capture e **olhe**.
 - [ ] **Passo 5:** commit, `feat: resultados com comparador de luz`.
 
-### Tarefa 8: React Bits: Logo Loop e Peek Rating
+### Task 8: React Bits: Logo Loop e Peek Rating
 
 **Arquivos:**
 - Criar: `src/components/reactbits/LogoLoop.jsx` e `.css`, `src/components/reactbits/PeekRating.jsx` e `.css`, `LICENSES/react-bits.md`, `src/components/CabeloHoje.jsx`.
@@ -386,7 +386,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 5:** deve PASSAR. Capture e **olhe**.
 - [ ] **Passo 6:** commit, `feat: Logo Loop das marcas e Peek Rating`.
 
-### Tarefa 9: Navegação, dúvidas, entradas ao rolar e microinterações
+### Task 9: Navegação, dúvidas, entradas ao rolar e microinterações
 
 **Arquivos:**
 - Modificar: `src/components/Header.jsx`, `src/components/Faq.jsx`, `src/styles/motion.css`, `src/styles/sections.css`, e os componentes que recebem `data-reveal`.
@@ -415,7 +415,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
 - [ ] **Passo 4:** deve PASSAR.
 - [ ] **Passo 5:** commit, `feat: navegação, dúvidas e microinterações`.
 
-### Tarefa 10: SEO, compartilhamento, 404 e segurança
+### Task 10: SEO, compartilhamento, 404 e segurança
 
 **Arquivos:**
 - Modificar: `pages/index.jsx` (metadados), `pages/404.jsx`, `scripts/gen-seo.mjs`, `scripts/gen-vercel.mjs`.
@@ -439,7 +439,7 @@ Esta tarefa entrega a página inteira **sem movimento**: a versão estática, qu
   - registre os resultados em `docs/seguranca-site08.md`, incluindo o que não se aplica: não há login, banco, upload nem servidor.
 - [ ] **Passo 5:** deve PASSAR. Commit, `feat: SEO, compartilhamento e segurança`.
 
-### Tarefa 11: Polimento, gate, revisão independente e registro
+### Task 11: Polimento, gate, revisão independente e registro
 
 **Arquivos:**
 - Modificar: o que o polimento e a revisão apontarem, `CONTINUIDADE.md`, `CLAUDE.md` do site e `../CLAUDE.md` da raiz (incluir o Site08 na lista de sites).
