@@ -23,10 +23,15 @@ html[data-motion='on'] [data-enter] + [data-enter] { animation-delay: 140ms; }
 @keyframes entrar { from { opacity: 0; translate: 0 18px; } }
 
 /* ---------- Revelação ao rolar (decisão do Nicolas: transições de descida) ---------- */
-html[data-motion='on'] [data-reveal] {
+/* Depois da entrada o item vira data-reveal="feito" e volta à transição própria (hover sem atraso). */
+html[data-motion='on'] [data-reveal]:not([data-reveal='feito']) {
   transition: opacity 600ms var(--ease-out) var(--atraso, 0ms), translate 700ms var(--ease-out) var(--atraso, 0ms);
 }
 html[data-motion='on'] [data-reveal]:not(.visivel) { opacity: 0; translate: 0 26px; }
+
+/* ---------- Dúvidas: a resposta entra ao abrir (fechar é instantâneo) ---------- */
+html[data-motion='on'] .faq__item[open] .faq__resposta { animation: resposta 320ms var(--ease-out) both; }
+@keyframes resposta { from { opacity: 0; translate: 0 -6px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
