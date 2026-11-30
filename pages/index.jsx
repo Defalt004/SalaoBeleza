@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { SITE_NAME } from '../src/config/site';
+import { SITE_NAME, SITE_URL } from '../src/config/site';
 import Header from '../src/components/Header';
 import Hero from '../src/components/Hero';
 import HeroLight from '../src/components/HeroLight';
@@ -17,13 +17,32 @@ import Faq from '../src/components/Faq';
 import FinalCta from '../src/components/FinalCta';
 import Footer from '../src/components/Footer';
 
+const TITULO = `${SITE_NAME} · Salão de beleza em BH`;
+const DESCRICAO = 'Salão de beleza em Belo Horizonte: corte, coloração e mechas, tratamentos, escova, manicure e sobrancelha. Marque pelo WhatsApp.';
+
 export default function Home({ tier }) {
   return (
     <>
       <Head>
-        <title>{`${SITE_NAME} · Salão de beleza em BH`}</title>
+        <title>{TITULO}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Salão de beleza em Belo Horizonte: corte, coloração e mechas, tratamentos, escova, manicure e sobrancelha. Marque pelo WhatsApp." />
+        <meta name="description" content={DESCRICAO} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        {/* URLs absolutas: o WhatsApp não resolve caminho relativo na prévia do link. */}
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="pt_BR" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:title" content={TITULO} />
+        <meta property="og:description" content={DESCRICAO} />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:image" content={`${SITE_URL}/share.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Fio de Luz, salão de beleza em BH: seu cabelo em outra luz." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={TITULO} />
+        <meta name="twitter:description" content={DESCRICAO} />
+        <meta name="twitter:image" content={`${SITE_URL}/share.jpg`} />
       </Head>
       <Header />
       <main id="conteudo" tabIndex={-1}>
