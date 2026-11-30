@@ -1,5 +1,5 @@
 import Foto from './Foto';
-import Estrelas from './Estrelas';
+import Nota from './Nota';
 import { Selo } from './Titulo';
 import { hero, avaliacoes, horario } from '../content';
 import { hrefGeral } from '../lib/whatsapp';
@@ -22,11 +22,11 @@ export default function Hero({ children }) {
             <a className="botao botao--creme" href={hrefGeral()} target="_blank" rel="noopener">
               {hero.botao} <span aria-hidden="true">→</span>
             </a>
-            <p className="hero__prova">
-              <span className="hero__nota" data-hero-nota><Estrelas nota={5} tamanho={16} className="estrelas--escuro" /></span>
+            <div className="hero__prova">
+              <span className="hero__nota" data-hero-nota><Nota nota={5} tamanho={16} escuro /></span>
               <span>{String(avaliacoes.media).replace('.', ',')} de média (exemplo)</span>
               <span>{horario[0].dias.split(' ')[0]} a sáb</span>
-            </p>
+            </div>
           </div>
         </div>
         <div className="hero__foto">

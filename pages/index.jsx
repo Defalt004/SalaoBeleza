@@ -7,7 +7,8 @@ import Thread, { Laco } from '../src/components/Thread';
 import Services from '../src/components/Services';
 import Results from '../src/components/Results';
 import Comparador from '../src/components/Comparador';
-import { resultados } from '../src/content';
+import { resultados, marcas } from '../src/content';
+import LogoLoop from '../src/components/reactbits/LogoLoop';
 import Brands from '../src/components/Brands';
 import Reviews from '../src/components/Reviews';
 import Space from '../src/components/Space';
@@ -31,7 +32,23 @@ export default function Home({ tier }) {
         </Hero>
         <Services />
         <Results comparador={<Comparador {...resultados.comparador} />} />
-        <Brands />
+        <Brands
+          loop={tier && tier !== 'estatico' ? (
+            <div className="marcas-loop">
+              <LogoLoop
+                logos={marcas.itens.map((m) => ({ src: `/logos/${m.arquivo}`, alt: m.nome, width: Math.round(m.w / 3), height: 40 }))}
+                speed={42}
+                logoHeight={40}
+                gap={72}
+                pauseOnHover
+                fadeOut
+                fadeOutWidth={0.12}
+                draggable={false}
+                ariaLabel="Marcas que usamos"
+              />
+            </div>
+          ) : null}
+        />
         <Reviews />
         <Space />
         <HowTo />

@@ -1,12 +1,11 @@
-import Estrelas from './Estrelas';
+import NotaPadrao from './Nota';
+import CabeloHoje from './CabeloHoje';
 import Titulo, { Selo } from './Titulo';
 import { avaliacoes } from '../content';
-import { hrefGeral } from '../lib/whatsapp';
 
-// Avaliações (blush). `Nota` troca as estrelas estáticas pelo Peek Rating somente leitura (Tarefa 8);
-// `cabeloHoje` recebe o Peek Rating interativo. Sem eles, fica a versão estática.
-export default function Reviews({ Nota, cabeloHoje }) {
-  const Est = Nota ?? Estrelas;
+// Avaliações (blush). Peek Rating somente leitura nos cartões e interativo em "Como está seu cabelo hoje?".
+export default function Reviews() {
+  const Est = NotaPadrao;
   const media = String(avaliacoes.media).replace('.', ',');
   return (
     <section className="secao blush" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
@@ -34,12 +33,7 @@ export default function Reviews({ Nota, cabeloHoje }) {
         </ul>
         <div className="cabelo-hoje" id="cabelo-hoje" data-reveal>
           <h3 className="titulo titulo--menor">{avaliacoes.pergunta}</h3>
-          {cabeloHoje ?? (
-            <>
-              <p className="cabelo-hoje__texto">Conte pelo WhatsApp e a gente sugere o cuidado certo.</p>
-              <a className="botao botao--rose" href={hrefGeral()} target="_blank" rel="noopener">Quero uma sugestão <span aria-hidden="true">→</span></a>
-            </>
-          )}
+          <CabeloHoje />
         </div>
       </div>
     </section>

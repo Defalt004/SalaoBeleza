@@ -18,8 +18,8 @@ with sync_playwright() as p:
     pg.goto(BASE + query, wait_until="load")
     pg.wait_for_function("() => typeof window.__mover === 'function'")
     pg.evaluate("([id, d]) => window.__mover(document.getElementById(id).getBoundingClientRect().top + scrollY + d)", [alvo, desloc])
-    pg.wait_for_function("(id) => [...document.getElementById(id).querySelectorAll('[data-reveal]')].filter(e => e.getBoundingClientRect().top < innerHeight * 0.8).every(e => e.classList.contains('visivel'))", arg=alvo)
-    pg.evaluate("() => Promise.all([...document.images].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }).map(i => i.decode().catch(() => 0)))")
+    pg.wait_for_function("(id) => [...document.getElementById(id).querySelectorAll('[data-reveal]')].filter(e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight * 0.8; }).every(e => e.classList.contains('visivel'))", arg=alvo)
+    pg.evaluate("() => Promise.all([...document.images].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0; }).map(i => Promise.race([i.decode().catch(() => 0), new Promise(ok => setTimeout(ok, 4000))])))")
     pg.wait_for_timeout(1300)  # só para a transição de entrada terminar na imagem (não é teste)
     pg.screenshot(path=out)
     for e in erros:
