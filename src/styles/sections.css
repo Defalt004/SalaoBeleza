@@ -235,3 +235,18 @@ main { position: relative; }
 }
 .comparador__marca--depois { left: 16px; }
 .comparador__marca--antes { right: 16px; }
+
+/* ---------- React Bits no site ---------- */
+.marcas-grade--reserva { display: none; }
+.marcas-loop { margin-top: 8px; }
+.marcas-loop .logoloop__item img { opacity: 0.82; transition: opacity var(--d-medio) var(--ease-out); }
+.marcas-loop .logoloop__item:hover img { opacity: 1; }
+.nota { vertical-align: middle; }
+.hero__nota .peek-rating__row, .avaliacao .peek-rating__row, .media .peek-rating__row { padding-top: 0; }
+.media .nota { margin: 8px 0 6px; }
+/* Somente leitura não é alvo de toque: sem o mínimo de 44 px do pointer: coarse. */
+.nota .peek-rating__star { min-width: 0; min-height: 0; }
+.cabelo-hoje__estrelas { margin: 4px 0 2px; }
+.cabelo-hoje__sugestao { min-height: 96px; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 520px; }
+.cabelo-hoje__sugestao p { color: var(--cinza); }
+.cabelo-hoje__sugestao strong { color: var(--tinta); }

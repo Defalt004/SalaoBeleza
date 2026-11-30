@@ -3,6 +3,8 @@ import '../src/styles/fonts.css';
 import '../src/styles/tokens.css';
 import '../src/styles/base.css';
 import '../src/styles/sections.css';
+import '../src/components/reactbits/LogoLoop.css';
+import '../src/components/reactbits/PeekRating.css';
 import '../src/styles/motion.css';
 import { useEffect } from 'react';
 import { useTier } from '../src/lib/useTier';
