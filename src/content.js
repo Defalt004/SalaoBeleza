@@ -27,8 +27,8 @@ export const resultados = {
   galeria: [
     { foto: 'res-penteado', servico: 'Penteado', alt: 'Penteado preso com ondas e pequenas flores brancas' },
     { foto: 'res-morena', servico: 'Morena iluminada', alt: 'Cabelo escuro longo e ondulado, visto de costas' },
-    { foto: 'res-cachos', servico: 'Cachos definidos', alt: 'Cabelo cacheado volumoso escondendo o rosto' },
-    { foto: 'res-cobre', servico: 'Cor acobreada', alt: 'Fios acobreados brilhando contra fundo escuro' },
+    { foto: 'res-cachos', servico: 'Cachos definidos', alt: 'Cabelo cacheado preto, longo e volumoso' },
+    { foto: 'res-aplique', servico: 'Aplique de mega hair', alt: 'Cabelo longo e liso castanho, resultado de aplique' },
     { foto: 'res-loiro', servico: 'Loiro escovado', alt: 'Escova redonda modelando cabelo loiro longo' },
     { foto: 'res-aplicacao', servico: 'Loiro platinado', alt: 'Cabelo loiro platinado longo e liso, visto de costas no salão' },
   ],
