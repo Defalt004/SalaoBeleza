@@ -6,6 +6,8 @@ import HeroLight from '../src/components/HeroLight';
 import Thread, { Laco } from '../src/components/Thread';
 import Services from '../src/components/Services';
 import Results from '../src/components/Results';
+import Comparador from '../src/components/Comparador';
+import { resultados } from '../src/content';
 import Brands from '../src/components/Brands';
 import Reviews from '../src/components/Reviews';
 import Space from '../src/components/Space';
@@ -28,7 +30,7 @@ export default function Home({ tier }) {
           <HeroLight tier={tier} />
         </Hero>
         <Services />
-        <Results />
+        <Results comparador={<Comparador {...resultados.comparador} />} />
         <Brands />
         <Reviews />
         <Space />
