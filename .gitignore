@@ -4,3 +4,5 @@ dist/
 .superpowers/
 shots/
 .env*
+__pycache__/
+*.pyc
