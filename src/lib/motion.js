@@ -20,7 +20,9 @@ export function scrollTo(alvo, { offset = 0, immediate } = {}) {
     lenis.scrollTo(alvo, { offset, immediate: imediato, force: true });
     return;
   }
-  const y = typeof alvo === 'number' ? alvo : window.scrollY + alvo.getBoundingClientRect().top + offset;
+  // Como o Lenis, desconta o scroll-padding-top do html (a altura do cabeçalho fixo, base.css).
+  const folga = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const y = typeof alvo === 'number' ? alvo + offset : window.scrollY + alvo.getBoundingClientRect().top - folga + offset;
   window.scrollTo({ top: y, behavior: imediato ? 'auto' : 'smooth' });
 }
 
@@ -38,27 +40,48 @@ export function lockScroll() {
 
 // Revelação ao entrar na tela (uma vez). Também revela o que já ficou acima da janela,
 // para um salto de rolagem (âncora, End, recarregar) não deixar título escondido.
+// Depois da entrada o item vira data-reveal="feito": sai da regra de transição da revelação e volta à
+// transição própria (senão o atraso da cascata e os 700 ms atrasariam o hover dos cartões).
 export function onReveal(root = document) {
   const itens = [...root.querySelectorAll('[data-reveal]')];
-  const revelar = (el) => el.classList.add('visivel');
+  const pendentes = new Set(itens);
+  const timers = [];
+  const revelar = (el) => {
+    if (!pendentes.delete(el)) return;
+    observador.unobserve(el);
+    el.classList.add('visivel');
+    const atraso = parseFloat(el.style.getPropertyValue('--atraso')) || 0;
+    timers.push(setTimeout(() => { el.dataset.reveal = 'feito'; }, 760 + atraso));
+  };
   const observador = new IntersectionObserver(
     (entradas) => {
       for (const e of entradas) {
-        if (e.isIntersecting || e.boundingClientRect.top < 0) {
-          revelar(e.target);
-          observador.unobserve(e.target);
-        }
+        if (e.isIntersecting || e.boundingClientRect.top < 0) revelar(e.target);
       }
     },
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
   );
+  // Um salto (âncora, End) passa por cima de itens sem mudar a interseção deles, e o observador não
+  // avisa: na rolagem, revela o que já ficou acima da janela.
+  let pedido = 0;
+  const acima = () => {
+    pedido = 0;
+    for (const el of pendentes) if (el.getBoundingClientRect().bottom < 0) revelar(el);
+  };
+  const aoRolar = () => { if (!pedido && pendentes.size) pedido = requestAnimationFrame(acima); };
+  window.addEventListener('scroll', aoRolar, { passive: true });
   // Cascata: itens irmãos entram com 40 ms de diferença (máx. ~300 ms no total).
   itens.forEach((el) => {
     const irmaos = [...(el.parentElement?.children ?? [])].filter((x) => x.hasAttribute('data-reveal'));
     el.style.setProperty('--atraso', `${Math.min(irmaos.indexOf(el), 7) * 40}ms`);
     observador.observe(el);
   });
-  return () => observador.disconnect();
+  return () => {
+    observador.disconnect();
+    window.removeEventListener('scroll', aoRolar);
+    cancelAnimationFrame(pedido);
+    timers.forEach(clearTimeout);
+  };
 }
 
 // Liga o movimento para o nível dado. Devolve { lenis, destroy }.
@@ -88,8 +111,10 @@ export function startMotion(tier) {
     const destino = id.length > 1 ? document.querySelector(id) : null;
     if (!destino) return;
     ev.preventDefault();
-    scrollTo(destino, { offset: id === '#topo' ? 0 : -72 });
+    scrollTo(destino);
     history.replaceState(null, '', id);
+    // Alvo focável por código (o <main> do "Pular para o conteúdo"): o foco acompanha o salto.
+    if (destino.getAttribute('tabindex') === '-1') destino.focus({ preventScroll: true });
   };
   document.addEventListener('click', cliques);
 
