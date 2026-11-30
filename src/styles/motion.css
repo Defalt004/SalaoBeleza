@@ -25,12 +25,12 @@ html[data-motion='on'] [data-enter] + [data-enter] { animation-delay: 140ms; }
 /* ---------- Revelação ao rolar (decisão do Nicolas: transições de descida) ---------- */
 /* Depois da entrada o item vira data-reveal="feito" e volta à transição própria (hover sem atraso). */
 html[data-motion='on'] [data-reveal]:not([data-reveal='feito']) {
-  transition: opacity 600ms var(--ease-out) var(--atraso, 0ms), translate 700ms var(--ease-out) var(--atraso, 0ms);
+  transition: opacity 500ms var(--ease-out) var(--atraso, 0ms), translate 600ms var(--ease-out) var(--atraso, 0ms);
 }
 html[data-motion='on'] [data-reveal]:not(.visivel) { opacity: 0; translate: 0 26px; }
 
 /* ---------- Dúvidas: a resposta entra ao abrir (fechar é instantâneo) ---------- */
-html[data-motion='on'] .faq__item[open] .faq__resposta { animation: resposta 320ms var(--ease-out) both; }
+html[data-motion='on'] .faq__item[open] .faq__resposta { animation: resposta var(--d-medio) var(--ease-out) both; }
 @keyframes resposta { from { opacity: 0; translate: 0 -6px; } }
 
 @media (prefers-reduced-motion: reduce) {

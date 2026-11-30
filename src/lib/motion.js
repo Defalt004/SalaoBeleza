@@ -51,7 +51,7 @@ export function onReveal(root = document) {
     observador.unobserve(el);
     el.classList.add('visivel');
     const atraso = parseFloat(el.style.getPropertyValue('--atraso')) || 0;
-    timers.push(setTimeout(() => { el.dataset.reveal = 'feito'; }, 760 + atraso));
+    timers.push(setTimeout(() => { el.dataset.reveal = 'feito'; }, 660 + atraso));
   };
   const observador = new IntersectionObserver(
     (entradas) => {

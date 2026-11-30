@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="rodape__aviso">
           <p>{rodape.aviso}</p>
           <p className="rodape__creditos">
-            Fotos de apoio do Unsplash (Unsplash License): {autores.join(', ')}. Fontes Bodoni Moda e Plus Jakarta Sans (SIL OFL).
+            Fotos de apoio: Unsplash ({autores.length} autores). Fontes: SIL OFL.
           </p>
           <p>Site feito pela <a href="https://alcav.vercel.app" target="_blank" rel="noopener">Alcavo</a>.</p>
         </div>

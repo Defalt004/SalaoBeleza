@@ -51,7 +51,7 @@
 }
 .menu-celular a:focus-visible { outline: 2px solid var(--champ); outline-offset: 2px; }
 html[data-motion='on'] .cabecalho[data-aberto='true'] .menu-celular li {
-  animation: entrar 320ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms);
+  animation: entrar var(--d-medio) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms);
 }
 
 @media (max-width: 960px) {
@@ -140,7 +140,7 @@ html[data-motion='on'] .cabecalho[data-aberto='true'] .menu-celular li {
 .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .galeria__item { position: relative; aspect-ratio: 4 / 5; border-radius: var(--raio); overflow: hidden; background: var(--tinta-2); }
 .galeria__item picture { position: absolute; inset: 0; }
-.galeria__item img { transition: scale 600ms var(--ease-out); }
+.galeria__item img { transition: scale var(--d-lento) var(--ease-out); }
 .galeria__item:hover img { scale: 1.04; }
 .galeria__chip {
   position: absolute; left: 14px; bottom: 14px;
@@ -161,7 +161,7 @@ html[data-motion='on'] .cabecalho[data-aberto='true'] .menu-celular li {
 
 /* ---------- Avaliações ---------- */
 .media { text-align: right; }
-.media__numero { font-family: var(--serif); font-size: clamp(64px, 8vw, 104px); line-height: 0.9; }
+.media__numero { font-family: var(--serif); font-size: clamp(40px, 5vw, 64px); line-height: 0.9; }
 .media .estrelas { justify-content: flex-end; margin: 8px 0 6px; }
 .media__total { color: var(--cinza); font-size: 15px; }
 /* 5 cartões: o primeiro ocupa duas colunas (2 + 3 no desktop, 1 + 2 + 2 no tablet), sem cartão órfão */
@@ -246,6 +246,7 @@ html[data-motion='on'] .cabecalho[data-aberto='true'] .menu-celular li {
 /* ---------- O fio da página (acima do fundo das seções, abaixo do conteúdo) ---------- */
 main { position: relative; }
 .fio-pagina { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 1; pointer-events: none; overflow: visible; }
+@media (max-width: 400px) { main { overflow-x: clip; } }
 .fio-pagina path { fill: none; stroke-width: 1.6; stroke-linecap: round; }
 .secao > .conteiner, .marcas-grade, .marcas-loop { position: relative; z-index: 2; }
 .laco { scale: -1 1; position: absolute; left: -30px; top: -22px; width: calc(100% + 60px); height: calc(100% + 44px); pointer-events: none; overflow: visible; }
@@ -292,6 +293,7 @@ main { position: relative; }
 /* Somente leitura não é alvo de toque: sem o mínimo de 44 px do pointer: coarse. */
 .nota .peek-rating__star { min-width: 0; min-height: 0; }
 .cabelo-hoje__estrelas { margin: 4px 0 2px; }
+.cabelo-hoje__estrelas .peek-rating__star:focus-visible { outline: 2px solid var(--rose-esc); }
 .cabelo-hoje__sugestao { min-height: 96px; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 520px; }
 .cabelo-hoje__sugestao p { color: var(--cinza); }
 .cabelo-hoje__sugestao strong { color: var(--tinta); }

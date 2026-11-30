@@ -26,7 +26,7 @@ export default function Results({ comparador }) {
         <ul className="galeria" role="list">
           {resultados.galeria.map((g) => (
             <li className="galeria__item" key={g.foto} data-reveal>
-              <Foto slug={g.foto} alt={g.alt} sizes="(max-width: 700px) 50vw, 33vw" />
+              <Foto slug={g.foto} alt={g.alt} sizes="(max-width: 700px) 75vw, 50vw" />
               <span className="galeria__chip">{g.servico} <small>(exemplo)</small></span>
             </li>
           ))}
