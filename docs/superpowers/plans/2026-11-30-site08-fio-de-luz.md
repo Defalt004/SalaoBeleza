@@ -68,8 +68,8 @@ Casos que o spec implica e que podem pegar a cliente de verdade:
   - `scripts/serve.mjs`, `scripts/fresh.ps1`, `scripts/gen-vercel.mjs`, `scripts/gen-seo.mjs`;
   - `Dockerfile`, `docker/nginx.conf`;
   - `tests-browser/helpers.py`, `tests-browser/shot.py`, `tests-browser/run_all.py`, `tests-browser/test_smoke.py`;
-  - `CLAUDE.md`, `CONTINUIDADE.md`, `README.md`.
-- Modificar: `.gitignore` (já existe; acrescente `.next/` se faltar).
+  - `CLAUDE.md`, `README.md`.
+- Modificar: `.gitignore` (já existe; acrescente `.next/` se faltar) e `CONTINUIDADE.md` (já existe, com as decisões do planejamento; acrescente uma entrada, não apague nada).
 
 **Interfaces:**
 - Produz:
