@@ -31,3 +31,7 @@ html[data-motion='on'] [data-reveal]:not(.visivel) { opacity: 0; translate: 0 26
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
+
+/* ---------- O fio e o laço ---------- */
+html[data-motion='on'] .laco path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--ease-out); }
+html[data-motion='on'] .laco.laco--feito path { stroke-dashoffset: 0; }
