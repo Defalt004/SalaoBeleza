@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
     "prebuild": "node scripts/gen-vercel.mjs && node scripts/gen-seo.mjs",
@@ -18,5 +20,8 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
   }
 }

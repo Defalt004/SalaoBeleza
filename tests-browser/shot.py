@@ -25,6 +25,9 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: logs.append(f"[pageerror] {e}"))
     page.goto(BASE + query, wait_until="networkidle")
     page.evaluate("() => document.fonts.ready.then(() => true)")
+    if full:
+        page.evaluate("() => document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; })")
+        page.wait_for_function("() => [...document.images].every(i => i.complete)", timeout=60000)
     if scroll:
         page.evaluate("(y) => window.scrollTo(0, y)", scroll)
         page.wait_for_function(
