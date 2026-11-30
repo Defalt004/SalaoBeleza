@@ -3,6 +3,7 @@ import { SITE_NAME } from '../src/config/site';
 import Header from '../src/components/Header';
 import Hero from '../src/components/Hero';
 import HeroLight from '../src/components/HeroLight';
+import Thread, { Laco } from '../src/components/Thread';
 import Services from '../src/components/Services';
 import Results from '../src/components/Results';
 import Brands from '../src/components/Brands';
@@ -33,7 +34,8 @@ export default function Home({ tier }) {
         <Space />
         <HowTo />
         <Faq />
-        <FinalCta />
+        <FinalCta laco={<Laco />} />
+        <Thread tier={tier} />
       </main>
       <Footer />
     </>
