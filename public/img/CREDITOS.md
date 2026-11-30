@@ -15,8 +15,8 @@ Nenhuma mostra trabalho deste salão: o Fio de Luz é fictício. Substituir por 
 | sobrancelha | Serviço: sobrancelha | Linh Ha | https://unsplash.com/photos/nt6KRD9im7A |
 | res-penteado | Resultado: penteado | Guillaume DHALLUIN | https://unsplash.com/photos/yMOnT7VUowA |
 | res-morena | Resultado: morena | Thalia Ruiz | https://unsplash.com/photos/6bqsO6F636w |
-| res-cachos | Resultado: cachos pretos volumosos | Ivan Aviles | https://unsplash.com/photos/z9r0fPD-z0U |
-| res-aplique | Resultado: aplique de mega hair (cabelo longo) | Daria Trofimova | https://unsplash.com/photos/YkFUG7h6z20 |
+| res-cachos | Resultado: cachos castanhos longos | ALMA | https://unsplash.com/photos/lxsduAdWXy4 |
+| res-aplique | Resultado: aplique de mega hair sendo aplicado | Yovanka Loria Salon | https://unsplash.com/photos/iBw_pFVbTXw |
 | res-loiro | Resultado: loiro escovado | Jenna Oslin | https://unsplash.com/photos/MmDO1-ezCE4 |
 | res-aplicacao | Resultado: loiro liso | Yovanka Loria Salon | https://unsplash.com/photos/ofa5X21-Z2c |
 | equipe-corte | Equipe (mãos, sem rosto) | Josh Marty | https://unsplash.com/photos/sdh4g0H-uXg |
