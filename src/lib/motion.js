@@ -44,7 +44,7 @@ export function lockScroll() {
 // transição própria (senão o atraso da cascata e os 700 ms atrasariam o hover dos cartões).
 export function onReveal(root = document) {
   const itens = [...root.querySelectorAll('[data-reveal]')];
-  const pendentes = new Set(itens);
+  const pendentes = new Set(itens.filter((el) => !el.classList.contains('visivel')));
   const timers = [];
   const revelar = (el) => {
     if (!pendentes.delete(el)) return;
@@ -92,6 +92,14 @@ export function startMotion(tier) {
     delete html.dataset.motion;
     return { lenis: null, destroy: () => {} };
   }
+  // O que já está na tela (recarregar no meio da página, janela alta) entra pronto: senão a regra de
+  // opacidade 0 e a transição chegam juntas e o conteúdo some e volta num piscar.
+  for (const el of document.querySelectorAll('[data-reveal]')) {
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add('visivel');
+      el.dataset.reveal = 'feito';
+    }
+  }
   html.dataset.motion = 'on';
   const pararReveal = onReveal();
 
@@ -113,8 +121,10 @@ export function startMotion(tier) {
     ev.preventDefault();
     scrollTo(destino);
     history.replaceState(null, '', id);
-    // Alvo focável por código (o <main> do "Pular para o conteúdo"): o foco acompanha o salto.
-    if (destino.getAttribute('tabindex') === '-1') destino.focus({ preventScroll: true });
+    // O foco acompanha o salto (o preventDefault tirou da âncora esse comportamento nativo): o próximo
+    // Tab segue dali, e um link do menu do celular, que fica inert ao fechar, não deixa o foco no <body>.
+    if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1');
+    destino.focus({ preventScroll: true });
   };
   document.addEventListener('click', cliques);
 

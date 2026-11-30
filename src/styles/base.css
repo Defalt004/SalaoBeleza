@@ -18,6 +18,8 @@ ul[role='list'], ol { list-style: none; padding: 0; }
 a { color: inherit; }
 small { font-size: 0.78em; }
 main:focus:not(:focus-visible) { outline: none; }
+/* Seções focadas por código no salto de âncora: sem anel em volta da seção inteira. */
+section[tabindex='-1']:focus { outline: none; }
 
 :focus-visible { outline: 2px solid var(--rose-esc); outline-offset: 3px; border-radius: 4px; }
 .escuro :focus-visible, .cabecalho :focus-visible { outline-color: var(--champ); }
