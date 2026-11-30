@@ -1,0 +1,33 @@
+/* Movimento. Tudo aqui só vale com html[data-motion="on"], que o JavaScript liga fora do nível estático
+   e sem movimento reduzido. Sem JavaScript ou com prefers-reduced-motion, a página fica visível e parada.
+   Propriedades animadas: transform/translate/opacity; exceções registradas: máscara (mask-image) da luz e stroke-dashoffset do fio. */
+
+/* ---------- Topo: palco fixo durante a travessia da luz ---------- */
+html[data-motion='on'] .hero { height: calc(var(--palco-h, 100svh) + var(--trecho, 80svh)); }
+html[data-motion='on'] .hero__palco {
+  position: sticky; top: 0;
+  height: var(--palco-h, 100svh); min-height: 0; max-height: none;
+}
+html[data-motion='on'] .hero__camada--opaca {
+  opacity: 1;
+  -webkit-mask-image: linear-gradient(102deg, transparent calc(var(--revela, -10%) - 7%), #000 calc(var(--revela, -10%) + 7%));
+  mask-image: linear-gradient(102deg, transparent calc(var(--revela, -10%) - 7%), #000 calc(var(--revela, -10%) + 7%));
+}
+html[data-motion='on'] .hero__luz { will-change: translate, opacity; }
+html[data-motion='on'] .hero__fio path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+html[data-motion='on'][data-tier='completo'] .hero__luz { filter: blur(6px); }
+
+/* Entrada do texto do topo */
+html[data-motion='on'] [data-enter] { animation: entrar 700ms var(--ease-out) both; }
+html[data-motion='on'] [data-enter] + [data-enter] { animation-delay: 140ms; }
+@keyframes entrar { from { opacity: 0; translate: 0 18px; } }
+
+/* ---------- Revelação ao rolar (decisão do Nicolas: transições de descida) ---------- */
+html[data-motion='on'] [data-reveal] {
+  transition: opacity 600ms var(--ease-out) var(--atraso, 0ms), translate 700ms var(--ease-out) var(--atraso, 0ms);
+}
+html[data-motion='on'] [data-reveal]:not(.visivel) { opacity: 0; translate: 0 26px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
