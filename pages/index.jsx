@@ -2,6 +2,7 @@ import Head from 'next/head';
 import { SITE_NAME } from '../src/config/site';
 import Header from '../src/components/Header';
 import Hero from '../src/components/Hero';
+import HeroLight from '../src/components/HeroLight';
 import Services from '../src/components/Services';
 import Results from '../src/components/Results';
 import Brands from '../src/components/Brands';
@@ -12,7 +13,7 @@ import Faq from '../src/components/Faq';
 import FinalCta from '../src/components/FinalCta';
 import Footer from '../src/components/Footer';
 
-export default function Home() {
+export default function Home({ tier }) {
   return (
     <>
       <Head>
@@ -22,7 +23,9 @@ export default function Home() {
       </Head>
       <Header />
       <main id="conteudo" tabIndex={-1}>
-        <Hero />
+        <Hero>
+          <HeroLight tier={tier} />
+        </Hero>
         <Services />
         <Results />
         <Brands />

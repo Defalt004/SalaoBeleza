@@ -36,10 +36,10 @@ export function resolveTier() {
   return cached;
 }
 
-// No servidor e na primeira pintura devolve 'estatico' (tudo visível, igual ao HTML exportado);
-// o nível real entra logo depois e vai para document.documentElement.dataset.tier.
+// No servidor e na primeira pintura devolve null (ainda não resolvido: o HTML exportado é a versão
+// estática, tudo visível); o nível real entra logo depois e vai para document.documentElement.dataset.tier.
 export function useTier() {
-  const [tier, setTier] = useState('estatico');
+  const [tier, setTier] = useState(null);
   useEffect(() => {
     const real = resolveTier();
     document.documentElement.dataset.tier = real;
