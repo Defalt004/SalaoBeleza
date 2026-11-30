@@ -1,5 +1,16 @@
 import Head from 'next/head';
 import { SITE_NAME } from '../src/config/site';
+import Header from '../src/components/Header';
+import Hero from '../src/components/Hero';
+import Services from '../src/components/Services';
+import Results from '../src/components/Results';
+import Brands from '../src/components/Brands';
+import Reviews from '../src/components/Reviews';
+import Space from '../src/components/Space';
+import HowTo from '../src/components/HowTo';
+import Faq from '../src/components/Faq';
+import FinalCta from '../src/components/FinalCta';
+import Footer from '../src/components/Footer';
 
 export default function Home() {
   return (
@@ -7,8 +18,21 @@ export default function Home() {
       <Head>
         <title>{`${SITE_NAME} · Salão de beleza em BH`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Salão de beleza em Belo Horizonte: corte, coloração e mechas, tratamentos, escova, manicure e sobrancelha. Marque pelo WhatsApp." />
       </Head>
-      <main id="conteudo" />
+      <Header />
+      <main id="conteudo" tabIndex={-1}>
+        <Hero />
+        <Services />
+        <Results />
+        <Brands />
+        <Reviews />
+        <Space />
+        <HowTo />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
     </>
   );
 }

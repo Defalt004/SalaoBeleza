@@ -1,0 +1,28 @@
+:root {
+  /* Paleta (spec §5) */
+  --tinta: #1f1517;
+  --tinta-2: #2c1f21;
+  --creme: #fbf6f1;
+  --blush: #f1e1d9;
+  --linho: #e8d6cc;
+  --rose: #b9705f;
+  --rose-esc: #8e4f42;
+  --champ: #d8b583;
+  --cinza: #5f4d48; /* 7:1 no creme, 6,3:1 no blush (o #6E5A55 do spec ficava abaixo de 7:1 no blush) */
+  --creme-suave: #e9dcd3; /* texto secundário no escuro */
+
+  --serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --conteiner: 1240px;
+  --margem: clamp(20px, 4.5vw, 56px);
+  --raio: 22px;
+  --raio-pilula: 999px;
+
+  /* Movimento (tokens da transitions-dev) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-rapido: 150ms;
+  --d-medio: 250ms;
+  --d-lento: 400ms;
+}

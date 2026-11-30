@@ -1,8 +1,9 @@
-node_modules/
-.next/
-dist/
-.superpowers/
-shots/
-.env*
-__pycache__/
 *.pyc
+.env*
+.fotos-cache/
+.next/
+.superpowers/
+__pycache__/
+dist/
+node_modules/
+shots/
