@@ -23,6 +23,9 @@ export default function Header() {
   const fechar = (devolverFoco) => {
     destravar.current?.();
     destravar.current = null;
+    // Já aqui (não só no cleanup do efeito): o salto da âncora, que roda logo depois deste clique,
+    // precisa focar a seção com o <main> fora de inert.
+    for (const el of [document.getElementById('conteudo'), document.querySelector('footer')]) if (el) el.inert = false;
     setAberto(false);
     if (devolverFoco) botao.current?.focus();
   };
@@ -46,6 +49,9 @@ export default function Header() {
   useEffect(() => {
     if (!aberto) return undefined;
     destravar.current = lockScroll();
+    // O painel cobre a tela: o que está atrás sai do Tab e do leitor de tela enquanto ele está aberto.
+    const atras = [document.getElementById('conteudo'), document.querySelector('footer')].filter(Boolean);
+    atras.forEach((el) => { el.inert = true; });
     painel.current?.querySelector('a')?.focus();
     const tecla = (e) => { if (e.key === 'Escape') fechar(true); };
     const largura = () => { if (window.innerWidth > 960) fechar(false); };
@@ -54,6 +60,7 @@ export default function Header() {
     return () => {
       document.removeEventListener('keydown', tecla);
       window.removeEventListener('resize', largura);
+      atras.forEach((el) => { el.inert = false; });
       destravar.current?.();
       destravar.current = null;
     };

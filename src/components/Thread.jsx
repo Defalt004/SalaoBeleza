@@ -16,7 +16,13 @@ function montarCaminho(main, hero, botao) {
   const onda = margem * 0.28;
   const secoes = [...main.querySelectorAll(':scope > section')].filter((s) => s !== hero);
   const divisas = secoes.map((s) => s.getBoundingClientRect().top + window.scrollY - base - topo);
-  const rb = botao.getBoundingClientRect();
+  // getBoundingClientRect inclui o translate da entrada (26 px enquanto a chamada final não foi revelada);
+  // o fim do fio usa a posição de layout, senão termina abaixo do botão (nada refaz o caminho quando o
+  // translate volta a 0, porque transform não muda layout).
+  const rr = botao.getBoundingClientRect();
+  const revelavel = botao.closest('[data-reveal]');
+  const [tx = 0, ty = 0] = revelavel ? getComputedStyle(revelavel).translate.split(' ').map((v) => parseFloat(v) || 0) : [];
+  const rb = { top: rr.top - ty, height: rr.height, left: rr.left - tx, right: rr.right - tx };
   const fimY = rb.top + rb.height / 2 + window.scrollY - base - topo;
   const esqMain = main.getBoundingClientRect().left;
 
