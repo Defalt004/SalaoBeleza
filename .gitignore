@@ -8,3 +8,14 @@ dist/
 node_modules/
 shots/
 .taste-skill/
+
+# segurança: nunca versionar segredos, mapas de código nem artefatos internos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.map
+.vercel/
